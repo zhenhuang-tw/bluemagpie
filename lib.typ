@@ -21,4 +21,4 @@
 
 // yuhina 的通用行內樣式與字型，轉出以便文件只匯入本套件即可使用
 // General inline styles and fonts from yuhina, re-exported so documents need to import only this package
-#import "@local/yuhina:0.1.0": font-fsong, font-hei, font-kai, font-song, font-yuan, inquote, keyword
+#import "@preview/yuhina:0.3.0": font-fsong, font-hei, font-kai, font-song, font-yuan, inquote, keyword
