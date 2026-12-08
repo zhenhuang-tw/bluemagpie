@@ -16,7 +16,7 @@ Traditional Chinese note package for [Typst](https://typst.app/). The name `blue
 ## 環境需求
 
 1. [Typst](https://github.com/typst/typst#installation) 0.15.0 以上。
-2. 建議安裝下列字型。缺少時 Typst 會依 yuhina 的[字型降級](https://github.com/zhenhuang-tw/yuhina#字型降級)清單改用其他字型，但外觀會不同：
+2. 建議安裝下列字型。缺少時 Typst 會依 yuhina 的[字型降級](https://github.com/zhenhuang-tw/yuhina/blob/v0.3.0/README.zh-TW.md#字型降級)清單改用其他字型，但外觀會不同：
    - Times New Roman、Arial
    - 微軟正黑體（`Microsoft JhengHei UI`）
    - 新細明體（`PMingLiU`）、標楷體（`DFKai-SB`）
@@ -89,7 +89,7 @@ typst compile note.typ --input USE_LINUX=1
 typst watch note.typ --input USE_LINUX=1
 ```
 
-細節與限制見 yuhina 的[編譯指令](https://github.com/zhenhuang-tw/yuhina#編譯指令)。
+細節與限制見 yuhina 的[編譯指令](https://github.com/zhenhuang-tw/yuhina/blob/v0.3.0/README.zh-TW.md#編譯指令)。
 
 `basic-note` 已套用全部排版規則，不必再寫其他 `#show`。以 `*` 匯入會一併取得兩個 show 規則、行內樣式函式與字型；也可以只匯入需要的名稱，例如 `#import "@local/bluemagpie:0.1.0": basic-note, hypo`。
 
@@ -211,7 +211,7 @@ A4，左右邊距 3cm、上下 2.5cm，頁碼置中；內文新細明體 12pt，
 
 ## 衍生模板
 
-要自行撰寫模板，或只挑部分排版規則（頁面、段落、註腳、標題編號等）、傳入不同參數，請直接匯入 yuhina：`#import "@preview/yuhina:0.3.0": *`。各函式的名稱、參數與範例見 [yuhina 的 README-zh.md](https://github.com/zhenhuang-tw/yuhina/blob/main/README-zh.md)。`basic-note` 與 `large-note` 只是以 yuhina 的 `common-style` 將這些規則全部套用，再加上標題、目錄與參考文獻。
+要自行撰寫模板，或只挑部分排版規則（頁面、段落、註腳、標題編號等）、傳入不同參數，請直接匯入 yuhina：`#import "@preview/yuhina:0.3.0": *`。各函式的名稱、參數與範例見 [yuhina 的 README.zh-TW.md](https://github.com/zhenhuang-tw/yuhina/blob/v0.3.0/README.zh-TW.md)。`basic-note` 與 `large-note` 只是以 yuhina 的 `common-style` 將這些規則全部套用，再加上標題、目錄與參考文獻。
 
 ## License
 
