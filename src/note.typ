@@ -8,7 +8,7 @@
 // 兩者都已套用 yuhina 的全部排版規則（common-style），不必再另外 show。
 // Both already apply all of yuhina's typesetting rules (common-style); no further show rules are needed.
 
-#import "@local/yuhina:0.1.0": common-style, normalize-authors, plain-links, title-block
+#import "@preview/yuhina:0.3.0": common-style, normalize-authors, plain-links, title-block
 
 // ============================================================
 // § 筆記版面（basic-note 與 large-note 共用，請勿直接呼叫）

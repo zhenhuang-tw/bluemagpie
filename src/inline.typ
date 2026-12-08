@@ -2,7 +2,7 @@
 // 筆記專用行內樣式函式；keyword、inquote 等通用者由 yuhina 提供。
 // Note-only inline style functions; general ones such as keyword and inquote come from yuhina.
 
-#import "@local/yuhina:0.1.0": font-fsong, font-hei, font-yuan
+#import "@preview/yuhina:0.3.0": font-fsong, font-hei, font-yuan
 
 // 非常重點強調 / Strong emphasis
 #let very-keyword(content) = {

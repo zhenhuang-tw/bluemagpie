@@ -11,11 +11,11 @@ Traditional Chinese note package for [Typst](https://typst.app/). The name `blue
 | `basic-note` | 課堂筆記、讀書摘要、公文草稿、單篇文章       | 選用；Typst 原生，僅隨頁註 |
 | `large-note` | 整學年筆記、長篇報告：在「壹、」之上分「章」 | 同上                       |
 
-兩者共用 [yuhina](https://github.com/zhenhuang-tw/yuhina) 套件中的字體、行內樣式、註腳與標題編號。本套件與 yuhina 都尚未上架 Typst Universe，須各自安裝為本機套件（local package），見〈安裝〉。我們另有一姊妹作 [flamegold](https://github.com/zhenhuang-tw/flamegold)，專為法學院研究生撰寫課程報告使用；它也援引 yuhina 的排版設計，所以成品會長得和我們輸出的筆記很像。
+兩者共用 [yuhina](https://github.com/zhenhuang-tw/yuhina) 套件中的字體、行內樣式、註腳與標題編號。yuhina 已上架 [Typst Universe](https://typst.app/universe/package/yuhina)，會自動下載；本套件尚未上架，須安裝為本機套件（local package），見〈安裝〉。我們另有一姊妹作 [flamegold](https://github.com/zhenhuang-tw/flamegold)，專為法學院研究生撰寫課程報告使用；它也援引 yuhina 的排版設計，所以成品會長得和我們輸出的筆記很像。
 
 ## 環境需求
 
-1. [Typst](https://github.com/typst/typst#installation) 0.14 以上。
+1. [Typst](https://github.com/typst/typst#installation) 0.15.0 以上。
 2. 建議安裝下列字型。缺少時 Typst 會依 yuhina 的[字型降級](https://github.com/zhenhuang-tw/yuhina#字型降級)清單改用其他字型，但外觀會不同：
    - Times New Roman、Arial
    - 微軟正黑體（`Microsoft JhengHei UI`）
@@ -24,7 +24,7 @@ Traditional Chinese note package for [Typst](https://typst.app/). The name `blue
    - [Zhuque Fangsong 朱雀仿宋](https://github.com/TrionesType/zhuque)（`#thought` 使用）
    - [Libertinus Sans](https://github.com/alerque/libertinus)：非 Windows 環境黑體拉丁字母的降級字型；Libertinus Serif 由 Typst 內建
 
-首次編譯時，Typst 會自動下載 `@preview/cuti`。
+首次編譯時，Typst 會自動下載 `@preview/yuhina` 及其相依的 `@preview/cuti`。
 
 ## 安裝
 
@@ -212,7 +212,7 @@ A4，左右邊距 3cm、上下 2.5cm，頁碼置中；內文新細明體 12pt，
 
 ## 衍生模板
 
-要自行撰寫模板，或只挑部分排版規則（頁面、段落、註腳、標題編號等）、傳入不同參數，請直接匯入 yuhina：`#import "@local/yuhina:0.1.0": *`。各函式的名稱、參數與範例見 [yuhina 的 README-zh.md](https://github.com/zhenhuang-tw/yuhina/blob/main/README-zh.md)。`basic-note` 與 `large-note` 只是以 yuhina 的 `common-style` 將這些規則全部套用，再加上標題、目錄與參考文獻。
+要自行撰寫模板，或只挑部分排版規則（頁面、段落、註腳、標題編號等）、傳入不同參數，請直接匯入 yuhina：`#import "@preview/yuhina:0.3.0": *`。各函式的名稱、參數與範例見 [yuhina 的 README-zh.md](https://github.com/zhenhuang-tw/yuhina/blob/main/README-zh.md)。`basic-note` 與 `large-note` 只是以 yuhina 的 `common-style` 將這些規則全部套用，再加上標題、目錄與參考文獻。
 
 ## License
 
