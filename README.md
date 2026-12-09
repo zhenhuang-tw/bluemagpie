@@ -11,12 +11,12 @@ Traditional Chinese note package for [Typst](https://typst.app/). The name `blue
 | `basic-note` | 課堂筆記、讀書摘要、公文草稿、單篇文章       | 選用；Typst 原生，僅隨頁註 |
 | `large-note` | 整學年筆記、長篇報告：在「壹、」之上分「章」 | 同上                       |
 
-兩者共用 [yuhina](https://github.com/zhenhuang-tw/yuhina) 套件中的字體、行內樣式、註腳與標題編號。本套件與 yuhina 都尚未上架 Typst Universe，須各自安裝為本機套件（local package），見〈安裝〉。我們另有一姊妹作 [flamegold](https://github.com/zhenhuang-tw/flamegold)，專為法學院研究生撰寫課程報告使用；它也援引 yuhina 的排版設計，所以成品會長得和我們輸出的筆記很像。
+兩者共用 [yuhina](https://github.com/zhenhuang-tw/yuhina) 套件中的字體、行內樣式、註腳與標題編號。yuhina 已上架 [Typst Universe](https://typst.app/universe/package/yuhina)，會自動下載；本套件尚未上架，須安裝為本機套件（local package），見〈安裝〉。我們另有一姊妹作 [flamegold](https://github.com/zhenhuang-tw/flamegold)，專為法學院研究生撰寫課程報告使用；它也援引 yuhina 的排版設計，所以成品會長得和我們輸出的筆記很像。
 
 ## 環境需求
 
-1. [Typst](https://github.com/typst/typst#installation) 0.14 以上。
-2. 建議安裝下列字型。缺少時 Typst 會依 yuhina 的[字型降級](https://github.com/zhenhuang-tw/yuhina#字型降級)清單改用其他字型，但外觀會不同：
+1. [Typst](https://github.com/typst/typst#installation) 0.15.0 以上。
+2. 建議安裝下列字型。缺少時 Typst 會依 yuhina 的[字型降級](https://github.com/zhenhuang-tw/yuhina/blob/v0.3.0/README.zh-TW.md#字型降級)清單改用其他字型，但外觀會不同：
    - Times New Roman、Arial
    - 微軟正黑體（`Microsoft JhengHei UI`）
    - 新細明體（`PMingLiU`）、標楷體（`DFKai-SB`）
@@ -24,11 +24,11 @@ Traditional Chinese note package for [Typst](https://typst.app/). The name `blue
    - [Zhuque Fangsong 朱雀仿宋](https://github.com/TrionesType/zhuque)（`#thought` 使用）
    - [Libertinus Sans](https://github.com/alerque/libertinus)：非 Windows 環境黑體拉丁字母的降級字型；Libertinus Serif 由 Typst 內建
 
-首次編譯時，Typst 會自動下載 `@preview/cuti`。
+首次編譯時，Typst 會自動下載 `@preview/yuhina` 及其相依的 `@preview/cuti`。
 
 ## 安裝
 
-Typst 會在 `%APPDATA%\typst\packages\local\<名稱>\<版本>` 尋找本機套件。clone 本 repo 後執行 `install.ps1`，會為本套件與 yuhina 各建立一個指向 clone 的目錄連結（junction）；之後 clone 內容變動，不必重新複製。建立 junction 不需要系統管理員權限。
+Typst 會在 `%APPDATA%\typst\packages\local\<名稱>\<版本>` 尋找本機套件。clone 本 repo 後執行 `install.ps1`，會為本套件建立一個指向 clone 的目錄連結（junction）；之後 clone 內容變動，不必重新複製。建立 junction 不需要系統管理員權限。
 
 ```powershell
 git clone https://github.com/zhenhuang-tw/bluemagpie.git
@@ -38,18 +38,17 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1
 
 腳本的行為：
 
-- 從各自的 `typst.toml` 讀取套件名稱與版本來決定資料夾，不會對不上。
-- 在本 repo 旁邊的 `..\yuhina` 尋找 yuhina 的 clone；找不到就 clone 到那裡（需要 git）。
+- 從 `typst.toml` 讀取套件名稱與版本來決定資料夾，不會對不上。
 - 可重複執行：已正確連結的會略過；該路徑上已有真實資料夾時會中止，不會刪除；已有指向別處的 junction 時，加上 `-Force` 才會替換（只移除 junction，不動它所指向的資料夾）。
-- `-YuhinaPath` 指定 yuhina clone 的位置，`-PackageRoot` 指定本機套件目錄。
+- `-PackageRoot` 指定本機套件目錄。
 
 `-ExecutionPolicy Bypass` 只對這一次執行有效。Windows 用戶端預設的執行原則不允許執行 `.ps1`；若你已調整過，可直接執行 `.\install.ps1`。使用 PowerShell 7 時，將 `powershell` 換成 `pwsh`。
 
-安裝後，文件即可 `#import "@local/bluemagpie:0.1.0": *`。未安裝時，編譯會出現 `package not found (searched for @local/bluemagpie:0.1.0)`；少了 yuhina 則是 `@local/yuhina:0.1.0`。
+安裝後，文件即可 `#import "@local/bluemagpie:0.1.0": *`。未安裝時，編譯會出現 `package not found (searched for @local/bluemagpie:0.1.0)`。
 
 ### 更新
 
-在兩個 clone 內各執行 `git pull`。junction 指向 clone 本身，所有文件下次編譯就會用到新版。
+在 clone 內執行 `git pull`。junction 指向 clone 本身，所有文件下次編譯就會用到新版。
 
 若 `typst.toml` 的 `version` 提高（例如 0.2.0），再執行一次 `install.ps1` 即會建立新版本的 junction，並把文件中的 `@local/bluemagpie:0.1.0` 改為新版本。
 
@@ -90,7 +89,7 @@ typst compile note.typ --input USE_LINUX=1
 typst watch note.typ --input USE_LINUX=1
 ```
 
-細節與限制見 yuhina 的[編譯指令](https://github.com/zhenhuang-tw/yuhina#編譯指令)。
+細節與限制見 yuhina 的[編譯指令](https://github.com/zhenhuang-tw/yuhina/blob/v0.3.0/README.zh-TW.md#編譯指令)。
 
 `basic-note` 已套用全部排版規則，不必再寫其他 `#show`。以 `*` 匯入會一併取得兩個 show 規則、行內樣式函式與字型；也可以只匯入需要的名稱，例如 `#import "@local/bluemagpie:0.1.0": basic-note, hypo`。
 
@@ -212,7 +211,7 @@ A4，左右邊距 3cm、上下 2.5cm，頁碼置中；內文新細明體 12pt，
 
 ## 衍生模板
 
-要自行撰寫模板，或只挑部分排版規則（頁面、段落、註腳、標題編號等）、傳入不同參數，請直接匯入 yuhina：`#import "@local/yuhina:0.1.0": *`。各函式的名稱、參數與範例見 [yuhina 的 README-zh.md](https://github.com/zhenhuang-tw/yuhina/blob/main/README-zh.md)。`basic-note` 與 `large-note` 只是以 yuhina 的 `common-style` 將這些規則全部套用，再加上標題、目錄與參考文獻。
+要自行撰寫模板，或只挑部分排版規則（頁面、段落、註腳、標題編號等）、傳入不同參數，請直接匯入 yuhina：`#import "@preview/yuhina:0.3.0": *`。各函式的名稱、參數與範例見 [yuhina 的 README.zh-TW.md](https://github.com/zhenhuang-tw/yuhina/blob/v0.3.0/README.zh-TW.md)。`basic-note` 與 `large-note` 只是以 yuhina 的 `common-style` 將這些規則全部套用，再加上標題、目錄與參考文獻。
 
 ## License
 
