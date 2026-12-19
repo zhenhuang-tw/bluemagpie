@@ -19,6 +19,9 @@
 // 筆記專用行內樣式 / Note-only inline styles
 #import "src/inline.typ": hypo, right-note, thought, very-keyword
 
+// 括號樹狀圖 / Bracket tree diagrams
+#import "src/btree.typ": btree
+
 // yuhina 的通用行內樣式與字型，轉出以便文件只匯入本套件即可使用
 // General inline styles and fonts from yuhina, re-exported so documents need to import only this package
 #import "@preview/yuhina:0.4.0": font-fsong, font-hei, font-kai, font-song, font-yuan, inquote, keyword
